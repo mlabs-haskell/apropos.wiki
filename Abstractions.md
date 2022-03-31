@@ -17,29 +17,28 @@ The `HasAbstractions` class is generally the best way to use abstractions.
 it's purpouse is to hide some of the type information so that abstractions can be a heterogenous list allowing
 different abstractions to point to sub models of different types.
 
-Writing Abstractions
---------------------
+# Writing Abstractions
 
 There are two kinds of abstractions product abstractions and sum abstractions.
 
-# Product Abstractions
+## Product Abstractions
 
 Product Abstractions encapsulate relationships to subtypes of a product type.
 
 TODO talk about IntPair example
 
-# Sum Abstractions
+## Sum Abstractions
 
 Sum Abstractions encapsulate relationships to subtypes of a sum type.
 
 TODO talk about IntEither example
 
 
-Using Abstractions
-------------------
+# Using Abstractions
+
 Once you have abstractions there are a handfull of functions that make use of the class.
 
-# abstractionLogic
+## abstractionLogic
 
 `abstractionLogic :: forall m p. HasAbstractions p m => Formula p`
 
@@ -52,7 +51,7 @@ ie. `(Var SumLabel :->: (SubModelLabel <$> (logic :: Formula SubModelProp))) :&&
 Note that for sum abstractions it is not assumed that the abstractions are exhaustive and exclusive so you will generally need something like `ExactlyOne [Var IsLeft,Var IsRight]`
 in addition to the abstractionLogic.
 
-# abstractionMorphisms
+## abstractionMorphisms
 
 `abstractionMorphisms :: forall p m. (LogicalModel p, HasAbstractions p m) => [Morphism p m]`
 Generates morphisms from your abstractions.
@@ -61,13 +60,12 @@ For sum morphisms this will create similar morphisms (though the match logic als
 but it will also create new morphisms that bring the model into a given branch of the sum.
 
 
-Making abstractions work with entangled logic
----------------------------------------------
+# Making abstractions work with entangled logic
 
 There are a few ways logic can become "entangled" and break the abstractions.
 
 
-# SubModel relationships
+## SubModel relationships
 
 If the submodels have relationships enforced by the logic of the model abstractions of morphisms may be invalid.
 For instance if you modeled Ints as even or odd, and wanted to model pairs where one must be even and the other odd, your morphisms "right of (make even)" would be invalid because changing the pairity of the right element without changing the pairity of the left will violate your model logic.
@@ -77,7 +75,7 @@ TODO write up this example and talk about it here
 To work around this we can use: `parallelAbstractionMorphisms :: forall p m. (LogicalModel p, HasAbstractions p m) => [Morphism p m]`
 This generates morphisms which use some (non-strict) subset of your abstractions on morphisms of the coresponding models and then composes them in parallel.
 
-# Trivial Model to Submodel relationships
+## Trivial Model to Submodel relationships
 
 If the model properties have a logical relationship with the submodel properties that can also break the abstractions.
 For instance with rationals the sign of the rational , represented by which of RatPos RatZero and RatNeg are true,
@@ -102,7 +100,7 @@ composing the "fix sign" morphism:
 all the morphism has to do is create a branch for each sign and terminate the branches where the logic is not satisfied.
 
 
-# Non Trivial Model to Submodel relationships
+## Non Trivial Model to Submodel relationships
 
 If the model properties have a complex relationship with the submodel it can also cause morphisms to fail.
 For instance in the rational model the "numerator of (make large)" morphism may cause RatSmall to become invalid (and RatLarge to become Valid).
