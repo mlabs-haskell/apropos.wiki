@@ -47,6 +47,9 @@
 
 - **I know I need to define a set of propositions. What are those propositions? How do I choose them? The proposition type in the integer example is a pure sum type. What would it mean for this type to have a more complex structure e.g. fields?**
 
+  This is where you must accept your role as an artist... The propositions are the basis for the modelling so they must be carefully constructed. If you make a model that is too complex for the solver to manage or one that generates too many test cases you will need to express things differently and hide some of the information in submodels.
+  Propositions must be `Enumerable` atomic things that can be used in a logical expression. There are no restrictions other than that. It is probably best to stick to atomic things like in the integer example and to use the `Abstraction` mechanisms to embed these into higher order models. Abstractions can result in explosions of complexity however so they must be used with care.
+
 - **Does the choice of propositions affect the distribution of test cases?**
 
 - **How does `apropos` devise negative test cases? How can I be confident these are exhaustive enough?**
