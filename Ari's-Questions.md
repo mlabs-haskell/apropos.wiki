@@ -1,24 +1,32 @@
 - **What is `apropos`? Is it property testing? Does it supercede property testing? Does it supercede unit testing? What work does it do for you? What work do you need to do?**
 
-Apropos is a tool for meta-programing property tests based on logical models. Apropos will solve the model and generate the appropriate tests to verify the model. You need to define the properties, the model of their logical relationships, how to test each of them, some runner for your scripts, and a logical formula for when that runner should succed.
+  Apropos is a tool for meta-programming property tests using logical models. Apropos will solve the model and generate the appropriate tests to verify the model. You need to define the properties, the model of their logical relationships, how to test each of them, some runner for your scripts, and a logical formula for when that runner should succeed.
 
 - **What does `apropos` give me over ordinary property testing? Is it easier? More comprehensive? Does it write tests for me? What do I need to tell it?**
 
+  It's more comprehensive since it will exhaustively enumerate every property test defined by your model. You can be assured that you haven't missed any combination of edge cases as long as you model all of these cases. It effectively writes your tests for you. In return for this you must explain what you want it to test with a detailed model and generator. Writing this model and generator is likely more difficult than writing individual property tests - the trade off is you get to generate lots of tests and can verify your model is internally consistent. The consistency check works since your model logic must be expressed both in the properties and the generator. These co-representations of the model logic must be consistent with each other.
+
 - **How does `apropos` compare to distortion/mutation testing? Is it similar? What are the advantages?**
 
-The `HasPermutationGenerator` can be thought of as mutation testing. A PermutationGenerator is defined as a set of random Morphisms that "mutate" the underlying type from an inhabitant that has some set of properties to an inhabitant that has a different set of properties. These Morphisms are like dependently typed mutations. When these Morphisms form a strongly connected graph between all of the partitions defined by the logical model for a type we can use them to generate an inhabitant of the type for any partition. 
+  The `HasPermutationGenerator` can be thought of as mutation testing. A PermutationGenerator is defined as a set of random Morphisms that "mutate" the underlying type from an inhabitant that has some set of properties to an inhabitant that has a different set of properties. These Morphisms are like dependently typed mutations. When these Morphisms form a strongly connected graph between all of the partitions defined by the logical model for a type we can use them to generate an inhabitant of the type for any partition. 
 
 - **The README discusses generating and running property tests. My understanding is that `apropos` is implemented built on top of Hedgehog property testing, but is not equivalent to property testing, but rather goes beyond property testing into more comprehensive, quasi-formal verification-type testing. Is this correct? If so, mention of property testing seems misleading.**
 
+  Hedgehog is used for generation, shrinking, and emitting a test tree. We could move away from Hedgehog at some point and the Free Monad abstractions go some way toward decoupling with this in mind. We are property testing in that we emit property tests... Whether it is misleading to say that this is property testing I'm not sure - we can do things that are more powerful than plain old property testing using property tests.
+
+
 - **What is the role of generators in `apropos`?**
 
-Generators in Apropos are like random generators that you are familiar with. The difference is Apropos cares about being able to generate things that satisfy some set of properties. The `HasParameterisedGenerator` class encapsulates this - we need to build a generator that can
-  - given a set of properties generate an inhabitant of the underlying type that satisfies this set of properties.
+  Generators in Apropos are like random generators that you are familiar with. The difference is Apropos cares about being able to generate things that satisfy some set of properties. The `HasParameterisedGenerator` class encapsulates this - we need to build a generator that can - given a set of properties generate an inhabitant of the underlying type that satisfies this set of properties.
 
 
 - **My understanding is that `apropos` follows the style of formal verification. Exhaustively checking these models would amount to full formal verification (To the extent of the specification) but this is computationally unfeasible, so `apropos` randomly runs tests to probablistically build confidence in the model and code. Is this correct?**
 
+  Apropos is getting into the territory of formal verification. We can even interpret the Generators as enumerations (though this will not be possible in many cases) and exhaustively test things. The weaker form of this is using random generation where we exhaustively enumerate a space of random generators. Even weaker still we can randomly sample from a space of random generators. This control over how exhaustive we want to be is a powerful feature of the Apropos approach. We can have short running tests and longer running tests that explore the space in more depth.
+
 - **What does it mean for my code to have a logical model? Is it a formalization of something I already have in my head? Do I need to formalize something further? What does such a model look like? How does it compare to a set of property tests? Must it be comprehesive or can it be partial?**
+
+  The logical model is an enrichment of a type. It partitions the type into a richer description of the type as something that has properties. It is a formalization of your assumptions about how some code should behave when applied to this type. For example in the `IntProp` example we express a validator that should pass/fail based on some properties of an Integer. This allows us to generate test cases for Integers that do and do not satisfy these properties and test that the validator behaves correctly in each situation. It must be comprehensive in that the properties must encode enough information to express when the validator should pass or fail according to some logical expression. The level of detail above this is optional and may be used to encode edge cases that we want to be sure to test.
 
 - **The logical model is split over several compoents - the propositions type, the `logic` method of `LogicalModel`, the `satisfiesProperty` method of `HasLogicalModel` and the definition of the generators. What do each of these do? How do they interact? Is there any duplication within these or with the code?**
 
