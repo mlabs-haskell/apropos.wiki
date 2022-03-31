@@ -2,7 +2,7 @@
 
 - **What does `apropos` give me over ordinary property testing? Is it easier? More comprehensive? Does it write tests for me? What do I need to tell it?**
 
-- **How does `apropos` compare to distortion/mutation testing? What are the advantages?**
+- **How does `apropos` compare to distortion/mutation testing? Is it similar? What are the advantages?**
 
 - **The README discusses generating and running property tests. My understanding is that `apropos` is implemented built on top of Hedgehog property testing, but is not equivalent to property testing, but rather goes beyond property testing into more comprehensive, quasi-formal verification-type testing. Is this correct? If so, mention of property testing seems misleading.**
 
