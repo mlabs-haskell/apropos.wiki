@@ -29,6 +29,12 @@
   The logical model is an enrichment of a type. It partitions the type into a richer description of the type as something that has properties. It is a formalization of your assumptions about how some code should behave when applied to this type. For example in the `IntProp` example we express a validator that should pass/fail based on some properties of an Integer. This allows us to generate test cases for Integers that do and do not satisfy these properties and test that the validator behaves correctly in each situation. It must be comprehensive in that the properties must encode enough information to express when the validator should pass or fail according to some logical expression. The level of detail above this is optional and may be used to encode edge cases that we want to be sure to test.
 
 - **The logical model is split over several compoents - the propositions type, the `logic` method of `LogicalModel`, the `satisfiesProperty` method of `HasLogicalModel` and the definition of the generators. What do each of these do? How do they interact? Is there any duplication within these or with the code?**
+  - The Propositions type is the set of atomic logical expressions that form the basis of the logical model.
+  - The LogicalModel constrains the space of legal Propositions that can be made from these atoms. e.g. IsPositive and IsNegative cannot both be true simultaneously so that would be expressed here.
+  - `satisfiesProperty` gives these Propositions meaning in terms of the underlying type
+  - `HasLogicalModel` is where you define `satisfiesProperty` and associate the logical model with the type.
+  There isn't any duplication here. We start with atoms, define some internal logic they must obey, and associate this logic with a type. This gives us a type that is enriched with properties - we can now think of the type as being partitioned by the solutions to the `logic` formula. Each solution is a different flavor of the type - e.g. `satisfiesFormula (Var IsSmall :&&: Var IsPositive) 5 ~ True` because `5` is a flavour of Int that is small and positive.
+  
 
 - **What code is being tested? Taking `IntProp` as an example, is the integer representation? The comparison logic in `satisfiesProperty`? The comparison logic in `HasPureRunner`?**
 
