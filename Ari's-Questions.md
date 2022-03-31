@@ -56,12 +56,20 @@
 
 - **How does `apropos` devise negative test cases? How can I be confident these are exhaustive enough?**
 
-
+  These negative cases are things that you want to express in the model. Properties might be a list of reasons for failure and features that should be handled appropriately. Exhaustive enough is to be determined by the authors and auditors - do you believe you have covered every possible interaction in the model? Something that could aid in quantifying exhaustivity is code coverage - it would be nice to be able to know when all paths through the code have been taken.
 
 - **What does the graph in `HasPermutationGenerator` represent? How is it used?**
 
+  It represents a directed graph of random morphisms between partitions of the underlying type. If this graph is strongly connected we can traverse it to generate a type that satisfies a given set of properties.
+
 - **In the integer examples, how is the permutation example equivalent to the hand-written one? What is the advantage, or concept being demonstrated? It seems rather more complex.**
+
+  This is a simple example so it may seem that the permutation version is more complex. It has advantages when building more complex models since writing parameterised generators is a difficult task. The permutation generator allows you to split up the work into components and gives you detailed compiler like feedback on errors in the generator construction. It is like having a dependently typed DSL for constructing paramaterised generators rather than having to roll them by hand which can become cumbersome.
 
 - **Is there (or could there be) a way of automatically generating generators, like Hedgehog itself does?**
 
+  I don't think this would be possible. It seems to me like it would be a very hard problem.
+
 - **`apropos` currently works by generating single values. Does it make sense to extend this to multiple function inputs? (You con do this with a product type, but it's not very composable)**
+
+  You can compose models with apropos with `Abstraction` and functor embedding of formulae. Alternatively you can hide some of the detail and use `genSatisfying someExpression` to build each input.
