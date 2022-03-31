@@ -52,7 +52,7 @@
 
 - **Does the choice of propositions affect the distribution of test cases?**
   
-  Yes. You could have `data Props = Passes` and use Apropos to write a single property test. The power is in writing things like `data Props = FailsBecauseThis | FailsBecauseThat | ThisPropertyIsFine | ThisOneMightBeBadIfSomeOtherPropertyIsn'tTrue | AnUnremarkableFeature` and expressing expected behaviour in terms of this logic. Your choice of how to describe the type in terms of logic will affect the likelihood of certain failure modes appearing in tests. You may want to think of modelling as describing all of the edge cases that you want to ensure are covered.
+  Yes. You could have `data Props = Passes` and use Apropos to write a single property test. The power is in writing things like `data Props = FailsBecauseThis | FailsBecauseThat | ThisPropertyIsFine | ThisOneMightBeBadIfSomeOtherPropertyIsn'tTrue | AnUnremarkableFeature` and expressing expected behaviour in terms of this logic. Your choice of how to describe the type in terms of logic will affect the likelihood of certain failure modes appearing in tests. You may want to think of modelling as describing all of the edge cases that you want to ensure are covered. If there is an edge case you have forgotten then hopefully this will appear as a test failure which will show you the properties and expected failure - it will then be your job to figure out if this is a modelling issue that can be addressed by fixing the model or a bug in the code that can be addressed by fixing the code.
 
 - **How does `apropos` devise negative test cases? How can I be confident these are exhaustive enough?**
 
