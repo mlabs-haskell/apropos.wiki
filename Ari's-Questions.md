@@ -33,6 +33,7 @@
   - The LogicalModel constrains the space of legal Propositions that can be made from these atoms. e.g. IsPositive and IsNegative cannot both be true simultaneously so that would be expressed here.
   - `satisfiesProperty` gives these Propositions meaning in terms of the underlying type
   - `HasLogicalModel` is where you define `satisfiesProperty` and associate the logical model with the type.
+  
   There isn't any duplication here. We start with atoms, define some internal logic they must obey, and associate this logic with a type. This gives us a type that is enriched with properties - we can now think of the type as being partitioned by the solutions to the `logic` formula. Each solution is a different flavor of the type - e.g. `satisfiesFormula (Var IsSmall :&&: Var IsPositive) 5 ~ True` because `5` is a flavour of Int that is small and positive.
   
 
