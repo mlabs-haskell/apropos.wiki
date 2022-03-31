@@ -40,6 +40,7 @@
 - **What code is being tested? Taking `IntProp` as an example, is the integer representation? The comparison logic in `satisfiesProperty`? The comparison logic in `HasPureRunner`?**
 
 - **What does it mean to test model consistency?**
+  The logic of our model is co-represented both in `satisifiesProperty` and in the definition of `HasParameterisedGenerator`. Testing model consistency means verifying that these two instances of the logic are consistent. This is done by testing that when we give a set of properties to the parameterisedGenerator it generates an inhabitant of the type that satisfies those properties. There is a more complex kind of consistency checking happening inside the `PermutationGenerator` that ensures that the morphisms obey their contracts. This is doing a very similar thing.
 
 - **I know I need to define a set of propositions. What are those propositions? How do I choose them? The proposition type in the integer example is a pure sum type. What would it mean for this type to have a more complex structure e.g. fields?**
 
