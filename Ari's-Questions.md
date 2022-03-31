@@ -51,6 +51,7 @@
   Propositions must be `Enumerable` atomic things that can be used in a logical expression. There are no restrictions other than that. It is probably best to stick to atomic things like in the integer example and to use the `Abstraction` mechanisms to embed these into higher order models. Abstractions can result in explosions of complexity however so they must be used with care.
 
 - **Does the choice of propositions affect the distribution of test cases?**
+  
   Yes. You could have `data Props = Passes` and use Apropos to write a single property test. The power is in writing things like `data Props = FailsBecauseThis | FailsBecauseThat | ThisPropertyIsFine | ThisOneMightBeBadIfSomeOtherPropertyIsn'tTrue | AnUnremarkableFeature` and expressing expected behaviour in terms of this logic. Your choice of how to describe the type in terms of logic will affect the likelihood of certain failure modes appearing in tests. You may want to think of modelling as describing all of the edge cases that you want to ensure are covered.
 
 - **How does `apropos` devise negative test cases? How can I be confident these are exhaustive enough?**
