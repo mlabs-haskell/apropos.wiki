@@ -12,6 +12,9 @@
 
 - **The README discusses generating and running property tests. My understanding is that `apropos` is implemented built on top of Hedgehog property testing, but is not equivalent to property testing, but rather goes beyond property testing into more comprehensive, quasi-formal verification-type testing. Is this correct? If so, mention of property testing seems misleading.**
 
+  Hedgehog is used for generation, shrinking, and emitting a test tree. We could move away from Hedgehog at some point and the Free Monad abstractions go some way toward decoupling with this in mind. We are property testing in that we emit property tests... Whether it is misleading to say that this is property testing I'm not sure - we can do things that are more powerful than plain old property testing using property tests.
+
+
 - **What is the role of generators in `apropos`?**
 
   Generators in Apropos are like random generators that you are familiar with. The difference is Apropos cares about being able to generate things that satisfy some set of properties. The `HasParameterisedGenerator` class encapsulates this - we need to build a generator that can - given a set of properties generate an inhabitant of the underlying type that satisfies this set of properties.
