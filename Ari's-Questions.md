@@ -6,9 +6,15 @@ Apropos is a tool for meta-programing property tests based on logical models. Ap
 
 - **How does `apropos` compare to distortion/mutation testing? Is it similar? What are the advantages?**
 
+The `HasPermutationGenerator` can be thought of as mutation testing. A PermutationGenerator is defined as a set of random Morphisms that "mutate" the underlying type from an inhabitant that has some set of properties to an inhabitant that has a different set of properties. These Morphisms are like dependently typed mutations. When these Morphisms form a strongly connected graph between all of the partitions defined by the logical model for a type we can use them to generate an inhabitant of the type for any partition. 
+
 - **The README discusses generating and running property tests. My understanding is that `apropos` is implemented built on top of Hedgehog property testing, but is not equivalent to property testing, but rather goes beyond property testing into more comprehensive, quasi-formal verification-type testing. Is this correct? If so, mention of property testing seems misleading.**
 
 - **What is the role of generators in `apropos`?**
+
+Generators in Apropos are like random generators that you are familiar with. The difference is Apropos cares about being able to generate things that satisfy some set of properties. The `HasParameterisedGenerator` class encapsulates this - we need to build a generator that can
+  - given a set of properties generate an inhabitant of the underlying type that satisfies this set of properties.
+
 
 - **My understanding is that `apropos` follows the style of formal verification. Exhaustively checking these models would amount to full formal verification (To the extent of the specification) but this is computationally unfeasible, so `apropos` randomly runs tests to probablistically build confidence in the model and code. Is this correct?**
 
