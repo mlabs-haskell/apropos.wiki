@@ -31,3 +31,5 @@
 - **In the integer examples, how is the permutation example equivalent to the hand-written one? What is the advantage, or concept being demonstrated? It seems rather more complex.**
 
 - **Is there (or could there be) a way of automatically generating generators, like Hedgehog itself does?**
+
+- **`apropos` currently works by generating single values. Does it make sense to extend this to multiple function inputs? (You con do this with a product type, but it's not very composable)**
