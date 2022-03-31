@@ -12,8 +12,7 @@ The `HasPermutationGenerator` can be thought of as mutation testing. A Permutati
 
 - **What is the role of generators in `apropos`?**
 
-Generators in Apropos are like random generators that you are familiar with. The difference is Apropos cares about being able to generate things that satisfy some set of properties. The `HasParameterisedGenerator` class encapsulates this - we need to build a generator that can
-  - given a set of properties generate an inhabitant of the underlying type that satisfies this set of properties.
+Generators in Apropos are like random generators that you are familiar with. The difference is Apropos cares about being able to generate things that satisfy some set of properties. The `HasParameterisedGenerator` class encapsulates this - we need to build a generator that can - given a set of properties generate an inhabitant of the underlying type that satisfies this set of properties.
 
 
 - **My understanding is that `apropos` follows the style of formal verification. Exhaustively checking these models would amount to full formal verification (To the extent of the specification) but this is computationally unfeasible, so `apropos` randomly runs tests to probablistically build confidence in the model and code. Is this correct?**
