@@ -3,6 +3,7 @@
 - **What does `apropos` give me over ordinary property testing? Is it easier? More comprehensive? Does it write tests for me? What do I need to tell it?**
 
 - **How does `apropos` compare to distortion/mutation testing? Is it similar? What are the advantages?**
+
 The `HasPermutationGenerator` can be thought of as mutation testing. A PermutationGenerator is defined as a set of random Morphisms that "mutate" the underlying type from an inhabitant that has some set of properties to an inhabitant that has a different set of properties. These Morphisms are like dependently typed mutations. When these Morphisms form a strongly connected graph between all of the partitions defined by the logical model for a type we can use them to generate an inhabitant of the type for any partition. 
 
 - **The README discusses generating and running property tests. My understanding is that `apropos` is implemented built on top of Hedgehog property testing, but is not equivalent to property testing, but rather goes beyond property testing into more comprehensive, quasi-formal verification-type testing. Is this correct? If so, mention of property testing seems misleading.**
