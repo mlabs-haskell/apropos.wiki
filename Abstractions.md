@@ -14,7 +14,7 @@ HasAbstractions
 The `HasAbstractions` class is generally the best way to use abstractions.
 `HasAbstractions` has the method `abstractions :: [AbstractionFor p m]`, which you will need to implement.
 `AbstractionFor` is a GADT wraper type on Abstraction which can be created with the `WrapAbs` constructor,
-it's purpouse is to hide some of the type information so abstractions can be a heterogenous list allowing
+it's purpouse is to hide some of the type information so that abstractions can be a heterogenous list allowing
 different abstractions to point to sub models of different types.
 
 Writing Abstractions
