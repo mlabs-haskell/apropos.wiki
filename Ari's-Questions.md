@@ -19,6 +19,8 @@
 
 - **My understanding is that `apropos` follows the style of formal verification. Exhaustively checking these models would amount to full formal verification (To the extent of the specification) but this is computationally unfeasible, so `apropos` randomly runs tests to probablistically build confidence in the model and code. Is this correct?**
 
+  Apropos is getting into the territory of formal verification. We can even interpret the Generators as enumerations (though this will not be possible in many cases) and exhaustively test things. The weaker form of this is using random generation where we exhaustively enumerate a space of random generators. Even weaker still we can randomly sample from a space of random generators. This control over how exhaustive we want to be is a powerful feature of the Apropos approach. We can have short running tests and longer running tests that explore the space in more depth.
+
 - **What does it mean for my code to have a logical model? Is it a formalization of something I already have in my head? Do I need to formalize something further? What does such a model look like? How does it compare to a set of property tests? Must it be comprehesive or can it be partial?**
 
 - **The logical model is split over several compoents - the propositions type, the `logic` method of `LogicalModel`, the `satisfiesProperty` method of `HasLogicalModel` and the definition of the generators. What do each of these do? How do they interact? Is there any duplication within these or with the code?**
