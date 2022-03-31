@@ -26,6 +26,8 @@
 
 - **What does it mean for my code to have a logical model? Is it a formalization of something I already have in my head? Do I need to formalize something further? What does such a model look like? How does it compare to a set of property tests? Must it be comprehesive or can it be partial?**
 
+  The logical model is an enrichment of a type. It partitions the type into a richer description of the type as something that has properties. It is a formalization of your assumptions about how some code should behave when applied to this type. For example in the `IntProp` example we express a validator that should pass/fail based on some properties of an Integer. This allows us to generate test cases for Integers that do and do not satisfy these properties and test that the validator behaves correctly in each situation. It must be comprehensive in that the logic must express when the validator should pass or fail. The level of detail above this is optional and may be used to encode edge cases that we want to be sure to test.
+
 - **The logical model is split over several compoents - the propositions type, the `logic` method of `LogicalModel`, the `satisfiesProperty` method of `HasLogicalModel` and the definition of the generators. What do each of these do? How do they interact? Is there any duplication within these or with the code?**
 
 - **What code is being tested? Taking `IntProp` as an example, is the integer representation? The comparison logic in `satisfiesProperty`? The comparison logic in `HasPureRunner`?**
