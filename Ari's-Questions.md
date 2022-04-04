@@ -1,4 +1,4 @@
-- ### What is `apropos`? Is it property testing? Does it supercede property testing? Does it supercede unit testing? What work does it do for you? What work do you need to do?**
+- ### What is `apropos`? Is it property testing? Does it supercede property testing? Does it supercede unit testing? What work does it do for you? What work do you need to do?
 
   Apropos is a tool for meta-programming property tests using logical models. Apropos will solve the model and generate the appropriate tests to verify the model. You need to define the properties, the model of their logical relationships, how to test each of them, some runner for your scripts, and a logical formula for when that runner should succeed.
 
